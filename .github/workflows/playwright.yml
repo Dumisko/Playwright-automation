@@ -36,9 +36,11 @@ jobs:
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
-          TEST_ENV: QA
-          HEADLESS: true
-          CI: true
+          STANDARD_USER: ${{ secrets.STANDARD_USER }}
+          STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
+          TEST_ENV: qa
+          HEADLESS: "true"
+          CI: "true"
 
       - name: Upload Playwright HTML report
         if: always()
