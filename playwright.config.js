@@ -1,5 +1,6 @@
 
 import { defineConfig, devices } from '@playwright/test';
+import os from 'node:os';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -16,10 +17,38 @@ export default defineConfig({
 
   workers: process.env.CI ? 2 : undefined,
 
-  reporter: [
-    ['list'],
-    ['html', { open: 'never' }]
-  ],
+
+reporter: [
+  ['list'],
+  ['html', { open: 'never' }],
+
+[
+  'allure-playwright',
+  {
+    resultsDir: 'allure-results',
+    detail: true,
+    suiteTitle: true,
+
+    environmentInfo: {
+      project: 'ShopSure',
+      framework: 'Playwright',
+      language: 'JavaScript',
+      environment: process.env.TEST_ENV || 'QA',
+      application_url: process.env.BASE_URL || 'Not configured',
+      api_url: process.env.API_BASE_URL || 'Not configured',
+
+      browser_coverage: 'Chromium, Firefox, WebKit',
+
+      os_platform: os.platform(),
+      os_release: os.release(),
+      os_version: os.version(),
+      node_version: process.version
+    }
+  }
+]
+
+],
+
 
   timeout: 30000,
 
