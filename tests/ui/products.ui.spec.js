@@ -20,24 +20,20 @@ test.describe('ShopSure - Product Management', () => {
     await expect(page).toHaveURL(/inventory.html/);
 
     productsPage = new ProductsPage(page);
+    await expect(productsPage.productItems.first()).toBeVisible();
   });
 
   test('should display all available products', async () => {
 
-    const count = await productsPage.getProductCount();
-
-    expect(count).toBe(6);
+    await expect(productsPage.productItems).toHaveCount(6);
   });
 
   test('should display product names', async () => {
 
-    const names = await productsPage.getProductNames();
-
-    expect(names.length).toBe(6);
-
-    expect(names).toContain(
-      'Sauce Labs Backpack'
-    );
+    await expect(productsPage.productNames).toHaveCount(6);
+    await expect(
+      productsPage.productNames.filter({ hasText: 'Sauce Labs Backpack' })
+    ).toHaveCount(1);
   });
 
   test('should sort products by price low to high', async () => {

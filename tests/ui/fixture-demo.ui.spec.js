@@ -5,17 +5,16 @@ test.describe('ShopSure - Custom Fixture Demo', () => {
 
   test('should display product listing', async ({ productsPage }) => {
 
-    const count = await productsPage.getProductCount();
-
-    expect(count).toBe(6);
+    await expect(productsPage.productItems).toHaveCount(6);
 
   });
 
   test('should display product names', async ({ productsPage }) => {
 
-    const names = await productsPage.getProductNames();
-
-    expect(names).toContain('Sauce Labs Backpack');
+    await expect(productsPage.productNames).toHaveCount(6);
+    await expect(
+      productsPage.productNames.filter({ hasText: 'Sauce Labs Backpack' })
+    ).toHaveCount(1);
 
   });
 
@@ -29,7 +28,7 @@ test.describe('ShopSure - Custom Fixture Demo', () => {
 
   });
 
-  test('should open shopping cart', async ({ productsPage, cartPage, authenticatedPage }) => {
+  test('should open shopping cart', async ({ productsPage, cartPage }) => {
     
 
     await productsPage.addProductToCart(

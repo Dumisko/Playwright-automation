@@ -20,6 +20,7 @@ export const test = base.extend({
     );
 
     await page.waitForURL('**/inventory.html');
+    await expect(page.locator('.inventory_item').first()).toBeVisible();
 
     await use(page);
   },

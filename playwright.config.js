@@ -82,36 +82,36 @@ reporter: [
     },
 
     // 2. Firefox UI Tests
-    // {
-    //   name: 'ui-firefox',
+    {
+      name: 'ui-firefox',
 
-    //   testMatch: '**/*.ui.spec.js',
+      testMatch: '**/*.ui.spec.js',
 
-    //   use: {
-    //     browserName: 'firefox',
-    //     baseURL: process.env.BASE_URL,
-    //     viewport: {
-    //       width: 1366,
-    //       height: 768
-    //     }
-    //   }
-    // },
+      use: {
+        browserName: 'firefox',
+        baseURL: process.env.BASE_URL,
+        viewport: {
+          width: 1366,
+          height: 768
+        }
+      }
+    },
 
-    // // 3. WebKit UI Tests
-    // {
-    //   name: 'ui-webkit',
+    // 3. WebKit UI Tests
+    {
+      name: 'ui-webkit',
 
-    //   testMatch: '**/*.ui.spec.js',
+      testMatch: '**/*.ui.spec.js',
 
-    //   use: {
-    //     browserName: 'webkit',
-    //     baseURL: process.env.BASE_URL,
-    //     viewport: {
-    //       width: 1366,
-    //       height: 768
-    //     }
-    //   }
-    // },
+      use: {
+        browserName: 'webkit',
+        baseURL: process.env.BASE_URL,
+        viewport: {
+          width: 1366,
+          height: 768
+        }
+      }
+    },
 
     // 4. API Tests
     {
